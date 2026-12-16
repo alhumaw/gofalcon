@@ -90,7 +90,7 @@ type GetCredentialsMixin0Mixin60OK struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.ModelsRegistryCredentialsResponse
+	Payload *models.CommonSnapshotsRegistryCredentialsResponse
 }
 
 // IsSuccess returns true when this get credentials mixin0 mixin60 o k response has a 2xx status code
@@ -131,7 +131,7 @@ func (o *GetCredentialsMixin0Mixin60OK) String() string {
 	return fmt.Sprintf("[GET /snapshots/entities/image-registry-credentials/v1][%d] getCredentialsMixin0Mixin60OK  %+v", 200, o.Payload)
 }
 
-func (o *GetCredentialsMixin0Mixin60OK) GetPayload() *models.ModelsRegistryCredentialsResponse {
+func (o *GetCredentialsMixin0Mixin60OK) GetPayload() *models.CommonSnapshotsRegistryCredentialsResponse {
 	return o.Payload
 }
 
@@ -166,7 +166,7 @@ func (o *GetCredentialsMixin0Mixin60OK) readResponse(response runtime.ClientResp
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.ModelsRegistryCredentialsResponse)
+	o.Payload = new(models.CommonSnapshotsRegistryCredentialsResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
@@ -655,7 +655,7 @@ type GetCredentialsMixin0Mixin60InternalServerError struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.ModelsRegistryCredentialsResponse
+	Payload *models.CommonSnapshotsRegistryCredentialsResponse
 }
 
 // IsSuccess returns true when this get credentials mixin0 mixin60 internal server error response has a 2xx status code
@@ -696,7 +696,7 @@ func (o *GetCredentialsMixin0Mixin60InternalServerError) String() string {
 	return fmt.Sprintf("[GET /snapshots/entities/image-registry-credentials/v1][%d] getCredentialsMixin0Mixin60InternalServerError  %+v", 500, o.Payload)
 }
 
-func (o *GetCredentialsMixin0Mixin60InternalServerError) GetPayload() *models.ModelsRegistryCredentialsResponse {
+func (o *GetCredentialsMixin0Mixin60InternalServerError) GetPayload() *models.CommonSnapshotsRegistryCredentialsResponse {
 	return o.Payload
 }
 
@@ -731,7 +731,7 @@ func (o *GetCredentialsMixin0Mixin60InternalServerError) readResponse(response r
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.ModelsRegistryCredentialsResponse)
+	o.Payload = new(models.CommonSnapshotsRegistryCredentialsResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
