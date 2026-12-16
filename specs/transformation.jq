@@ -765,6 +765,35 @@
 | .paths."/iac/entities/image-registry-credentials/v1".get.responses."200".schema = {"$ref": "#/definitions/common.RegistryCredentialsResponse"}
 | .paths."/iac/entities/image-registry-credentials/v1".get.responses."500".schema = {"$ref": "#/definitions/common.RegistryCredentialsResponse"}
 
+# The /snapshots endpoint returns resources as an array of credentials, but shares
+# models.RegistryCredentialsResponse, which types it as one object (#783). Point it at an array envelope.
+| .definitions."common.SnapshotsRegistryCredentialsResponse" = {
+    "required": [
+        "errors",
+        "meta",
+        "resources"
+    ],
+    "properties": {
+        "errors": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/msa.APIError"
+            }
+        },
+        "meta": {
+            "$ref": "#/definitions/msa.MetaInfo"
+        },
+        "resources": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/models.Credentials"
+            }
+        }
+    }
+}
+| .paths."/snapshots/entities/image-registry-credentials/v1".get.responses."200".schema = {"$ref": "#/definitions/common.SnapshotsRegistryCredentialsResponse"}
+| .paths."/snapshots/entities/image-registry-credentials/v1".get.responses."500".schema = {"$ref": "#/definitions/common.SnapshotsRegistryCredentialsResponse"}
+
 # Ngsiem search metadata are ints but are returned from the API as decimals https://github.com/CrowdStrike/gofalcon/issues/505
 | .definitions.".costs".properties.liveCost.format = "double" | .definitions.".costs".properties.liveCost.type = "number"
 | .definitions.".costs".properties.liveCostRate.format = "double" | .definitions.".costs".properties.liveCostRate.type = "number"
